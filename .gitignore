@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project secrets and local configuration
+.env
+*.env
+!*.env.example
+
+# Local notebook and model caches
+.ipynb_checkpoints/
+*.tmp
+
+# Generated archives and backup artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.backup
+
+# Local model cache formats
+**/__model_cache__/

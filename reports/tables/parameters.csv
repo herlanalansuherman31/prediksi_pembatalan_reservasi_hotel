@@ -1,0 +1,4 @@
+model,params,cv_ap
+RF,{'model__max_depth': 10},0.6253405529353478
+XGB,{'model__max_depth': 7},0.5106462591454107
+LR,{'model__C': 0.1},0.5449101547760495

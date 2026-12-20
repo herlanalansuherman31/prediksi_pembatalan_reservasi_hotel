@@ -1,0 +1,157 @@
+openapi: 3.0.3
+info:
+  title: Hotel Reservation Cancellation Prediction API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: API is available
+  /api/v1/predict-cancellation:
+    post:
+      summary: Predict reservation cancellation probability
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReservationFeatures"
+      responses:
+        "200":
+          description: Cancellation prediction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionResponse"
+components:
+  schemas:
+    ReservationFeatures:
+      type: object
+      description: Booking features required by the trained model
+      required:
+        - hotel
+        - lead_time
+        - arrival_date_month
+        - stays_in_weekend_nights
+        - stays_in_week_nights
+        - adults
+        - children
+        - babies
+        - meal
+        - market_segment
+        - distribution_channel
+        - reserved_room_type
+        - customer_type
+      properties:
+        hotel:
+          type: string
+          enum:
+            - City Hotel
+            - Resort Hotel
+        lead_time:
+          type: integer
+          minimum: 0
+        arrival_date_month:
+          type: string
+          enum:
+            - January
+            - February
+            - March
+            - April
+            - May
+            - June
+            - July
+            - August
+            - September
+            - October
+            - November
+            - December
+        stays_in_weekend_nights:
+          type: integer
+          minimum: 0
+        stays_in_week_nights:
+          type: integer
+          minimum: 0
+        adults:
+          type: integer
+          minimum: 0
+        children:
+          type: integer
+          minimum: 0
+        babies:
+          type: integer
+          minimum: 0
+        meal:
+          type: string
+          enum:
+            - BB
+            - FB
+            - HB
+            - SC
+            - Undefined
+        market_segment:
+          type: string
+          enum:
+            - Direct
+            - Corporate
+            - Online TA
+            - Offline TA/TO
+            - Groups
+            - Complementary
+            - Aviation
+            - Undefined
+        distribution_channel:
+          type: string
+          enum:
+            - Direct
+            - Corporate
+            - TA/TO
+            - GDS
+            - Undefined
+        reserved_room_type:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - F
+            - G
+            - H
+            - L
+            - P
+        customer_type:
+          type: string
+          enum:
+            - Transient
+            - Contract
+            - Transient-Party
+            - Group
+    PredictionResponse:
+      type: object
+      required:
+        - probability_cancellation
+        - threshold_applied
+        - prediction
+        - action_recommendation
+      properties:
+        probability_cancellation:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        threshold_applied:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        prediction:
+          type: integer
+          enum:
+            - 0
+            - 1
+        action_recommendation:
+          type: string
