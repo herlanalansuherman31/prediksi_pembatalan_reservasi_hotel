@@ -20,6 +20,3 @@ Gunakan `reports/tables/calibration_metrics.csv`, `reports/tables/thresholds.csv
 
 Performa dapat berubah mengikuti periode reservasi, jenis hotel, kanal pemesanan, dan perubahan perilaku pelanggan. Evaluasi ulang perlu dilakukan sebelum deployment dan ketika distribusi data berubah.
 
-## Safety
-
-Jangan menyimpan atau mengirim data pribadi tanpa kontrol akses. Pastikan prediksi memiliki batas keputusan yang disetujui oleh pemilik bisnis.
